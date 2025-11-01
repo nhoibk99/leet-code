@@ -18,4 +18,12 @@ public class Problem_136 {
         }
         return -1;
     }
+
+    public int singleNumber1(int[] nums) {
+        int rs = 0;
+        for (int num : nums) {
+            rs ^= num; // loại bỏ cặp giống nhau
+        }
+        return rs;
+    }
 }
