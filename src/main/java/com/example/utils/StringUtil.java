@@ -59,6 +59,41 @@ public class StringUtil {
         return result;
     }
 
+    public static int[][] toInt2DArray(String s) {
+        // Loại bỏ các dấu [] thừa
+        s = s.trim();
+        if (s.startsWith("["))
+            s = s.substring(1);
+        if (s.endsWith("]"))
+            s = s.substring(0, s.length() - 1);
+
+        // Nếu chuỗi trống -> trả về mảng rỗng
+        if (s.isEmpty()) return new int[0][0];
+
+        // Tách từng mảng con
+        String[] groups = s.split("\\],\\[");
+
+        int[][] result = new int[groups.length][];
+        for (int i = 0; i < groups.length; i++) {
+            // Xoá dấu [ hoặc ] còn sót
+            String row = groups[i].replaceAll("\\[|\\]", "").trim();
+
+            if (row.isEmpty()) {
+                result[i] = new int[0];
+                continue;
+            }
+
+            // Tách phần tử và parse sang int
+            String[] nums = row.split(",");
+            result[i] = new int[nums.length];
+            for (int j = 0; j < nums.length; j++) {
+                result[i][j] = Integer.parseInt(nums[j].trim());
+            }
+        }
+
+        return result;
+    }
+
     // Demo
     public static void main(String[] args) {
         String s = "[[1,3],[1,4],[2,3,4,1],[],[4,3,2]]";
