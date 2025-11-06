@@ -2,13 +2,13 @@ package com.example.problems;
 
 import java.util.Stack;
 
-public class Problem_394 {
+public class Problem_394_Undone {
     public static void main(String[] args) {
         String s = "3[a]2[bc]";
         String s2 = "3[a2[c]]";
         String s3 = "100[leetcode]";
         String s4 = "3[z]2[2[y]pq4[2[jk]e1[f]]]ef";
-        System.out.println(new Problem_394().decodeString(s));
+        System.out.println(new Problem_394_Undone().decodeString(s));
     }
 
     public String decodeString(String s) {
